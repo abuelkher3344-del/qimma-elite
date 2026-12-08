@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>منصة القمة — Qimma Elite | الثانوية العامة المصرية وكليات القمة</title>
   <meta name="description" content="منصة القمة — Qimma Elite: التطبيق التعليمي المتكامل لطلاب الصف الثالث الثانوي المصري (علمي علوم وعلمي رياضة)، أولى وتانية ثانوي، وكليات القمة. ملخصات مقروءة ومسموعة، سؤال وجواب، نماذج امتحانات، دفتر أخطاء ذكي، آلة حاسبة علمية، وتذكيرات الدروس.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#f3f6fb">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css?v=200">
 </head>
 <body>
 
@@ -43,6 +43,54 @@
   </header>
 
   <main class="app-container">
+    <!-- قوائم منسدلة غنية ومنظمة للوصول السريع (مواد 3ث، المكتبة، الإنجليزي، الأدوات) -->
+    <div class="dropdown-bar" id="dropdownBar" aria-label="القوائم المنسدلة السريعة">
+      <div class="dd-group">
+        <button class="dd-trigger" type="button" aria-expanded="false"><span>📚 مواد 3ث علمي</span><span class="dd-arrow">▾</span></button>
+        <div class="dd-menu">
+          <button class="dd-item" type="button" data-dd-subject="physics">⚡ الفيزياء (الكهربية والحديثة)</button>
+          <button class="dd-item" type="button" data-dd-subject="chemistry">🧪 الكيمياء (الانتقالية والعضوية)</button>
+          <button class="dd-item" type="button" data-dd-subject="biology">🧬 الأحياء (الدعامة، الهرمونات، DNA)</button>
+          <button class="dd-item" type="button" data-dd-subject="geology">🪨 الجيولوجيا وعلوم البيئة</button>
+          <button class="dd-item" type="button" data-dd-subject="math">📐 الرياضيات البحتة والتطبيقية</button>
+          <button class="dd-item" type="button" data-dd-subject="arabic">📖 اللغة العربية (النحو والبلاغة)</button>
+          <button class="dd-item" type="button" data-dd-subject="english">🌍 اللغة الإنجليزية واللغة الثانية</button>
+        </div>
+      </div>
+
+      <div class="dd-group">
+        <button class="dd-trigger" type="button" aria-expanded="false"><span>🎧 المراجعات والكتب</span><span class="dd-arrow">▾</span></button>
+        <div class="dd-menu">
+          <button class="dd-item" type="button" data-dd-lib="شرح مدرس مبسّط">👨‍🏫 شروحات مدرس مبسطة (مقروء ومسموع)</button>
+          <button class="dd-item" type="button" data-dd-lib="مراجعة ليلة الامتحان">🔥 مراجعات ليالي الامتحان</button>
+          <button class="dd-item" type="button" data-dd-lib="مراجعة شاملة">📘 المراجعات الشاملة للكتب</button>
+          <button class="dd-item" type="button" data-dd-lib="مراجعة جزئية">📑 المراجعات الجزئية على الأبواب</button>
+          <button class="dd-item" type="button" data-dd-lib="favorites">⭐ مكتبتي المفضلة</button>
+        </div>
+      </div>
+
+      <div class="dd-group">
+        <button class="dd-trigger" type="button" aria-expanded="false"><span>🇬🇧 قسم الإنجليزي</span><span class="dd-arrow">▾</span></button>
+        <div class="dd-menu">
+          <button class="dd-item" type="button" data-dd-eng="vocab">🔊 حفظ الكلمات بالنطق الصوتي</button>
+          <button class="dd-item" type="button" data-dd-eng="grammar">✍️ شرح القواعد بأسلوب مدرس</button>
+          <button class="dd-item" type="button" data-dd-eng="quiz">🎯 اختبار سريع لمفردات 3ث</button>
+          <button class="dd-item" type="button" data-dd-subject="english">📚 القصة والترجمة واللغة الثانية</button>
+        </div>
+      </div>
+
+      <div class="dd-group">
+        <button class="dd-trigger" type="button" aria-expanded="false"><span>🛠️ أدوات الطالب</span><span class="dd-arrow">▾</span></button>
+        <div class="dd-menu">
+          <button class="dd-item" type="button" data-dd-action="calc">🧮 الآلة الحاسبة العلمية</button>
+          <button class="dd-item" type="button" data-dd-action="summarizer">✨ الملخِّص الذكي (أوفلاين)</button>
+          <button class="dd-item" type="button" data-dd-action="reminders">⏰ مواعيد الدروس والتذكيرات</button>
+          <button class="dd-item" type="button" data-dd-action="exams">📝 نماذج الامتحانات وبنك Q&amp;A</button>
+          <button class="dd-item" type="button" data-dd-action="mistakes">🎯 دفتر الأخطاء الذكي</button>
+        </div>
+      </div>
+    </div>
+
     <!-- شريط التبديل السلس بين المسارات الدراسية (ثالثة ثانوي علمي افتراضياً) -->
     <div class="track-bar" id="trackBar" role="tablist" aria-label="المسارات الدراسية"></div>
 
@@ -69,16 +117,16 @@
           <span class="quick-ico" style="background:var(--primary-soft);color:var(--primary)">🧮</span>
           <span>حاسبة علمية</span>
         </button>
+        <button class="quick-tile" type="button" data-go="english" id="quickEngTile">
+          <span class="quick-ico" style="background:var(--blue-soft);color:var(--blue)">🇬🇧</span>
+          <span>إنجليزي وكلمات</span>
+        </button>
         <button class="quick-tile" type="button" id="quickRemTile">
           <span class="quick-ico" style="background:var(--gold-soft);color:var(--gold)">⏰</span>
           <span>تذكير الدروس</span>
         </button>
-        <button class="quick-tile" type="button" data-go="exams" data-subtab="mistakes">
-          <span class="quick-ico" style="background:var(--danger-soft);color:var(--danger)">🎯</span>
-          <span>دفتر الأخطاء</span>
-        </button>
         <button class="quick-tile" type="button" data-go="tools" id="quickSumTile">
-          <span class="quick-ico" style="background:var(--blue-soft);color:var(--blue)">✨</span>
+          <span class="quick-ico" style="background:var(--purple-soft);color:var(--purple)">✨</span>
           <span>الملخِّص الذكي</span>
         </button>
       </div>
@@ -154,6 +202,7 @@
 
       <div class="tabs-row" id="libFilterTabs">
         <button class="tab-btn active" type="button" data-lfilter="all">الكل</button>
+        <button class="tab-btn" type="button" data-lfilter="شرح مدرس مبسّط">👨‍🏫 شرح مدرس</button>
         <button class="tab-btn" type="button" data-lfilter="مراجعة ليلة الامتحان">ليالي الامتحان</button>
         <button class="tab-btn" type="button" data-lfilter="مراجعة شاملة">مراجعات شاملة</button>
         <button class="tab-btn" type="button" data-lfilter="مراجعة جزئية">مراجعات جزئية</button>
@@ -161,6 +210,25 @@
       </div>
 
       <div class="grid-1" id="libraryList"></div>
+    </section>
+
+    <!-- 3.5 قسم اللغة الإنجليزية وحفظ الكلمات بالنطق الصوتي -->
+    <section class="view-section" id="view-english">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🇬🇧 قسم الإنجليزي وحفظ الكلمات (3ث)</h2>
+          <span class="section-sub">دروس قواعد بأسلوب مدرس + أداة حفظ الكلمات الإنجليزية مع النطق الصوتي الواضح</span>
+        </div>
+        <span class="tag emerald" id="engVocabProgress">المحفوظ: 0</span>
+      </div>
+
+      <div class="tabs-row" id="englishHubTabs">
+        <button class="tab-btn active" type="button" data-engtab="vocab">🔊 حفظ الكلمات بالنطق</button>
+        <button class="tab-btn" type="button" data-engtab="grammar">👨‍🏫 شرح القواعد بأسلوب مدرس</button>
+        <button class="tab-btn" type="button" data-engtab="quiz">🎯 اختبار كلمات سريع</button>
+      </div>
+
+      <div id="englishHubBody"></div>
     </section>
 
     <!-- 4. سؤال وجواب (Q&A) + الامتحانات + دفتر الأخطاء -->
@@ -382,11 +450,11 @@
     </div>
   </div>
 
-  <!-- نافذة الآلة الحاسبة العلمية -->
+  <!-- نافذة الآلة الحاسبة العلمية (مشرقة وعالية التباين) -->
   <div class="modal-backdrop" id="calcModal" aria-hidden="true">
-    <div class="modal-sheet">
+    <div class="modal-sheet calc-sheet">
       <div class="modal-header">
-        <h3 class="modal-title">🧮 الآلة الحاسبة العلمية (ثالثة ثانوي علمي)</h3>
+        <h3 class="modal-title">🧮 الآلة الحاسبة العلمية</h3>
         <button class="btn btn-secondary btn-sm" type="button" data-close="calcModal">إغلاق</button>
       </div>
       <div class="modal-body">
@@ -442,10 +510,11 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/js/data/curriculum.js?v=111"></script>
-  <script src="./assets/js/data/library-qa.js?v=111"></script>
-  <script src="./assets/js/calculator.js?v=111"></script>
-  <script src="./assets/js/summarizer.js?v=111"></script>
-  <script src="./assets/js/app.js?v=111"></script>
+  <script src="./assets/js/data/curriculum.js?v=200"></script>
+  <script src="./assets/js/data/library-qa.js?v=200"></script>
+  <script src="./assets/js/calculator.js?v=200"></script>
+  <script src="./assets/js/summarizer.js?v=200"></script>
+  <script src="./assets/js/english-hub.js?v=200"></script>
+  <script src="./assets/js/app.js?v=200"></script>
 </body>
 </html>

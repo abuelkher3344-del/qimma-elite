@@ -1,15 +1,16 @@
-const CACHE_NAME = 'qimma-elite-v1.1.1';
+const CACHE_NAME = 'qimma-elite-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './privacy.html',
-  './assets/css/style.css',
-  './assets/js/data/curriculum.js',
-  './assets/js/data/library-qa.js',
-  './assets/js/calculator.js',
-  './assets/js/summarizer.js?v=111',
-  './assets/js/app.js?v=111',
+  './assets/css/style.css?v=200',
+  './assets/js/data/curriculum.js?v=200',
+  './assets/js/data/library-qa.js?v=200',
+  './assets/js/calculator.js?v=200',
+  './assets/js/summarizer.js?v=200',
+  './assets/js/english-hub.js?v=200',
+  './assets/js/app.js?v=200',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];
@@ -28,7 +29,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first for fresh updates, with instant offline cache fallback
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(

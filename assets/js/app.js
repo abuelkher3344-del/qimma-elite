@@ -25,7 +25,7 @@
 
   const state = {
     trackId: load(LS.track, 'g3-sci'),
-    theme: load(LS.theme, 'dark'),
+    theme: load(LS.theme, 'light'),
     favs: load(LS.favs, []),
     notes: load(LS.notes, {}),
     mistakes: load(LS.mistakes, []),
@@ -798,6 +798,63 @@
       showToast(`تم حفظ الملخص في مادة: ${s ? s.name : subjectId}`);
     };
     if (window.initQimmaSummarizer) window.initQimmaSummarizer();
+    if (window.initQimmaEnglishHub) window.initQimmaEnglishHub();
+
+    // Rich Organized Dropdown Menus
+    const closeAllDropdowns = () => {
+      document.querySelectorAll('.dd-group.open').forEach((g) => {
+        g.classList.remove('open');
+        const tr = g.querySelector('.dd-trigger');
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      });
+    };
+    document.querySelectorAll('.dd-trigger').forEach((tr) => {
+      tr.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const grp = tr.closest('.dd-group');
+        const wasOpen = grp.classList.contains('open');
+        closeAllDropdowns();
+        if (!wasOpen) {
+          grp.classList.add('open');
+          tr.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    document.addEventListener('click', closeAllDropdowns);
+
+    document.querySelectorAll('[data-dd-subject]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeAllDropdowns();
+        openSubjectDetail(b.dataset.ddSubject);
+      });
+    });
+    document.querySelectorAll('[data-dd-lib]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeAllDropdowns();
+        state.libFilter = b.dataset.ddLib;
+        document.querySelectorAll('[data-lfilter]').forEach((x) => x.classList.toggle('active', x.dataset.lfilter === state.libFilter));
+        renderLibrary();
+        switchView('library');
+      });
+    });
+    document.querySelectorAll('[data-dd-eng]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeAllDropdowns();
+        if (window.openQimmaEnglishHub) window.openQimmaEnglishHub(b.dataset.ddEng);
+        switchView('english');
+      });
+    });
+    document.querySelectorAll('[data-dd-action]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeAllDropdowns();
+        const act = b.dataset.ddAction;
+        if (act === 'calc') openModal('calcModal');
+        else if (act === 'reminders') openModal('remindersModal');
+        else if (act === 'summarizer') switchView('tools');
+        else if (act === 'exams') switchView('exams');
+        else if (act === 'mistakes') { switchView('exams'); activateExamSubTab('mistakes'); }
+      });
+    });
 
     // Header & Quick triggers
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -994,11 +1051,12 @@
       showToast('تم تصدير نسخة احتياطية من بياناتك');
     });
 
-    // Handle URL hash shortcuts (#calculator, #reminders, #exams, #summarizer)
+    // Handle URL hash shortcuts (#calculator, #reminders, #exams, #summarizer, #english)
     if (location.hash === '#calculator') openModal('calcModal');
     else if (location.hash === '#reminders') openModal('remindersModal');
     else if (location.hash === '#exams') switchView('exams');
     else if (location.hash === '#summarizer') switchView('tools');
+    else if (location.hash === '#english') switchView('english');
 
     // Register Service Worker
     if ('serviceWorker' in navigator) {

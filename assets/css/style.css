@@ -1049,6 +1049,13 @@ img { max-width: 100%; display: block; }
   border-radius: 15px;
   padding: 13px;
   margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.scanner-box .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
 }
 
 .scanner-actions-grid {

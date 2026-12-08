@@ -1,0 +1,48 @@
+{
+  "name": "منصة القمة — Qimma Elite | الثانوية العامة وكليات القمة",
+  "short_name": "منصة القمة",
+  "description": "التطبيق التعليمي المتكامل لطلاب الثانوية العامة المصرية (علمي علوم وعلمي رياضة)، أولى وتانية ثانوي، وكليات القمة: ملخصات مقروءة ومسموعة، سؤال وجواب، نماذج امتحانات، دفتر أخطاء، آلة حاسبة علمية، وتذكيرات الدروس.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الآلة الحاسبة العلمية",
+      "short_name": "الحاسبة",
+      "url": "./index.html#calculator",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مواعيد الدروس والتذكيرات",
+      "short_name": "التذكيرات",
+      "url": "./index.html#reminders",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "نماذج الامتحانات",
+      "short_name": "الامتحانات",
+      "url": "./index.html#exams",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

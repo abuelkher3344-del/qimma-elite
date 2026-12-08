@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>منصة القمة — Qimma Elite | الثانوية العامة المصرية وكليات القمة</title>
+  <meta name="description" content="منصة القمة — Qimma Elite: التطبيق التعليمي المتكامل لطلاب الصف الثالث الثانوي المصري (علمي علوم وعلمي رياضة)، أولى وتانية ثانوي، وكليات القمة. ملخصات مقروءة ومسموعة، سؤال وجواب، نماذج امتحانات، دفتر أخطاء ذكي، آلة حاسبة علمية، وتذكيرات الدروس.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <!-- الهيدر العلوي المتجاوب -->
+  <header class="app-header">
+    <div class="brand-wrap" id="brandHomeBtn" role="button" tabindex="0" aria-label="العودة للرئيسية">
+      <img class="brand-icon" src="./assets/icons/icon-192.png" alt="أيقونة منصة القمة" width="38" height="38">
+      <div class="brand-titles">
+        <div class="brand-name">منصة القمة</div>
+        <div class="brand-sub">Qimma Elite • 3ث علمي</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="hdr-btn accent" id="openRemindersBtn" type="button" aria-label="مواعيد الدروس والتذكيرات" title="مواعيد الدروس والتذكيرات">
+        <span>⏰</span>
+        <span class="btn-label">تذكير الدروس</span>
+        <span class="badge-dot" id="remCountBadge" style="display:none">0</span>
+      </button>
+      <button class="hdr-btn calc-trigger" id="openCalcBtn" type="button" aria-label="الآلة الحاسبة العلمية" title="الآلة الحاسبة العلمية">
+        <span>🧮</span>
+        <span class="btn-label">الحاسبة</span>
+      </button>
+      <button class="hdr-btn" id="themeToggleBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- شريط التبديل السلس بين المسارات الدراسية (ثالثة ثانوي علمي افتراضياً) -->
+    <div class="track-bar" id="trackBar" role="tablist" aria-label="المسارات الدراسية"></div>
+
+    <!-- 1. الرئيسية -->
+    <section class="view-section active" id="view-home">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-badge" id="heroTrackBadge">النظام المصري • المسار الأساسي</span>
+          <span class="tag gold" id="heroMistakeCount">دفتر الأخطاء: 0</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">طريقك المنظّم إلى 98%+ وكليات الطب والصيدلة</h1>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-go="subjects">📚 استعراض المواد</button>
+          <button class="btn btn-gold" type="button" data-go="exams">📝 نموذج امتحان</button>
+          <button class="btn btn-secondary" type="button" data-go="library">🎧 مقروء ومسموع</button>
+          <button class="btn btn-secondary" type="button" id="heroRemBtn">⏰ موعد درس/مذاكرة</button>
+        </div>
+      </div>
+
+      <!-- أدوات سريعة بيد واحدة -->
+      <div class="quick-strip">
+        <button class="quick-tile" type="button" id="quickCalcTile">
+          <span class="quick-ico" style="background:var(--primary-soft);color:var(--primary)">🧮</span>
+          <span>حاسبة علمية</span>
+        </button>
+        <button class="quick-tile" type="button" id="quickRemTile">
+          <span class="quick-ico" style="background:var(--gold-soft);color:var(--gold)">⏰</span>
+          <span>تذكير الدروس</span>
+        </button>
+        <button class="quick-tile" type="button" data-go="exams" data-subtab="mistakes">
+          <span class="quick-ico" style="background:var(--danger-soft);color:var(--danger)">🎯</span>
+          <span>دفتر الأخطاء</span>
+        </button>
+        <button class="quick-tile" type="button" data-go="tools">
+          <span class="quick-ico" style="background:var(--blue-soft);color:var(--blue)">🗂️</span>
+          <span>ملاحظاتي</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">مواد المسار الحالي</h2>
+          <span class="section-sub">اضغط على أي مادة لاستعراض الأبواب، القوانين، التريكات، ودليل الكتب الخارجية</span>
+        </div>
+      </div>
+      <div class="grid-2" id="homeSubjectsGrid"></div>
+
+      <div class="section-head" style="margin-top:18px">
+        <div>
+          <h2 class="section-title">أحدث المراجعات الصوتية والمقروءة</h2>
+          <span class="section-sub">استمع أو اقرأ بأي وقت — يعمل أوفلاين</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" data-go="library">المكتبة كاملة</button>
+      </div>
+      <div class="grid-1" id="homeFeaturedLib"></div>
+    </section>
+
+    <!-- 2. المواد والأبواب التفصيلية -->
+    <section class="view-section" id="view-subjects">
+      <div id="subjectsListWrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">جميع مواد المسار بالتفصيل</h2>
+            <span class="section-sub">ملخصات، خرائط مفاهيم، قوانين وتريكات، دليل الكتب الخارجية، وملاحظاتك</span>
+          </div>
+        </div>
+        <div class="grid-2" id="allSubjectsGrid"></div>
+      </div>
+
+      <div id="subjectDetailWrap" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <button class="btn btn-secondary btn-sm" type="button" id="backToSubjectsBtn">→ العودة للمواد</button>
+          <span class="tag emerald" id="detailSubjectBadge"></span>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="subject-emoji" id="detailEmoji" style="background:var(--primary-soft)">⚡</div>
+            <div>
+              <h2 id="detailTitle" style="margin:0;font-size:1.15rem"></h2>
+              <p id="detailTagline" style="margin:2px 0 0;font-size:.82rem;color:var(--muted)"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-row" id="subjectDetailTabs">
+          <button class="tab-btn active" type="button" data-stab="chapters">الأبواب والملخصات</button>
+          <button class="tab-btn" type="button" data-stab="books">دليل الكتب الخارجية</button>
+          <button class="tab-btn" type="button" data-stab="notes">ملاحظاتي وملفاتي</button>
+        </div>
+
+        <div id="subjectDetailContent"></div>
+      </div>
+    </section>
+
+    <!-- 3. المكتبة المقروءة والمسموعة والمراجعات -->
+    <section class="view-section" id="view-library">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">المكتبة المقروءة والمسموعة والمراجعات</h2>
+          <span class="section-sub">مراجعات جزئية، شاملة، وليالي الامتحان — قراءة مريحة + استماع ذكي</span>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="libSearchInput" class="input" placeholder="ابحث في الكتب والملخصات (مثلاً: كيرشوف، عضوية، هرمونات)...">
+      </div>
+
+      <div class="tabs-row" id="libFilterTabs">
+        <button class="tab-btn active" type="button" data-lfilter="all">الكل</button>
+        <button class="tab-btn" type="button" data-lfilter="مراجعة ليلة الامتحان">ليالي الامتحان</button>
+        <button class="tab-btn" type="button" data-lfilter="مراجعة شاملة">مراجعات شاملة</button>
+        <button class="tab-btn" type="button" data-lfilter="مراجعة جزئية">مراجعات جزئية</button>
+        <button class="tab-btn" type="button" data-lfilter="favorites">⭐ المفضلة</button>
+      </div>
+
+      <div class="grid-1" id="libraryList"></div>
+    </section>
+
+    <!-- 4. سؤال وجواب (Q&A) + الامتحانات + دفتر الأخطاء -->
+    <section class="view-section" id="view-exams">
+      <div class="tabs-row" id="examsMainTabs">
+        <button class="tab-btn active" type="button" data-etab="qa">❓ سؤال وجواب (Q&A)</button>
+        <button class="tab-btn" type="button" data-etab="mock">📝 اقتراحات الامتحانات</button>
+        <button class="tab-btn" type="button" data-etab="mistakes">🎯 دفتر الأخطاء الذكي</button>
+      </div>
+
+      <!-- قسم سؤال وجواب -->
+      <div id="etab-qa">
+        <div class="search-row">
+          <input type="search" id="qaSearchInput" class="input" placeholder="ابحث في أسئلة الفهم والتطبيق والتحليل...">
+          <select id="qaSubjectFilter" class="select" style="max-width:145px">
+            <option value="all">كل المواد</option>
+            <option value="physics">الفيزياء</option>
+            <option value="chemistry">الكيمياء</option>
+            <option value="biology">الأحياء</option>
+            <option value="geology">الجيولوجيا</option>
+            <option value="math">الرياضيات</option>
+            <option value="arabic">اللغة العربية</option>
+            <option value="english">الإنجليزية</option>
+            <option value="summit-med">كليات القمة</option>
+          </select>
+        </div>
+        <div id="qaList"></div>
+      </div>
+
+      <!-- قسم نماذج الامتحانات -->
+      <div id="etab-mock" style="display:none">
+        <div id="examListWrap"></div>
+        <div id="examRunnerWrap" style="display:none"></div>
+      </div>
+
+      <!-- قسم دفتر الأخطاء الذكي -->
+      <div id="etab-mistakes" style="display:none">
+        <div id="mistakesListWrap"></div>
+      </div>
+    </section>
+
+    <!-- 5. أدواتي: الملاحظات، المهام اليومية، ومؤقت التركيز -->
+    <section class="view-section" id="view-tools">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">أدوات الطالب الذكية</h2>
+          <span class="section-sub">مواعيد الدروس، المهام اليومية، مؤقت التركيز، وملخصاتك المحفوظة محلياً</span>
+        </div>
+      </div>
+
+      <div class="grid-1" style="gap:12px">
+        <!-- بطاقة مؤقت بومودورو -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <h3 style="margin:0;font-size:.98rem">⏱️ مؤقت جلسة المذاكرة المركزة</h3>
+            <span class="tag emerald" id="pomoStatus">جاهز للبدء</span>
+          </div>
+          <div id="pomoDisplay" style="font-size:2.1rem;font-weight:900;text-align:center;font-family:ui-monospace,Consolas,monospace;color:var(--primary);margin:6px 0 12px">25:00</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="pomoStartBtn" type="button">▶ بدء الجلسة</button>
+            <button class="btn btn-secondary btn-sm" id="pomoPauseBtn" type="button">⏸ إيقاف مؤقت</button>
+            <button class="btn btn-secondary btn-sm" id="pomoResetBtn" type="button">↺ إعادة 25د</button>
+            <button class="btn btn-gold btn-sm" id="pomoLongBtn" type="button">50 دقيقة</button>
+          </div>
+        </div>
+
+        <!-- بطاقة المهام اليومية -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:.98rem">✅ قائمة مهام المذاكرة اليومية</h3>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <input type="text" id="todoInput" class="input" placeholder="مثال: حل 20 مسألة كيرشوف من كتاب الامتحان...">
+            <button class="btn btn-primary" id="addTodoBtn" type="button">إضافة</button>
+          </div>
+          <div id="todoList"></div>
+        </div>
+
+        <!-- بطاقة الروابط والأدوات السريعة -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:.98rem">🛠️ أدوات الوصول السريع</h3>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <button class="btn btn-primary" type="button" id="toolsOpenCalc">🧮 الآلة الحاسبة العلمية</button>
+            <button class="btn btn-gold" type="button" id="toolsOpenRem">⏰ مواعيد الدروس</button>
+            <a class="btn btn-secondary" href="./privacy.html">🔒 سياسة الخصوصية</a>
+            <button class="btn btn-secondary" type="button" id="exportBackupBtn">💾 تصدير بياناتي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط مشغل الصوت المدمج -->
+  <div class="audio-bar" id="audioBar" role="region" aria-label="مشغل الصوت">
+    <div class="audio-bar-top">
+      <div class="audio-title" id="audioBarTitle">🎧 جاري الاستماع...</div>
+      <button class="btn btn-secondary btn-sm" id="audioCloseBtn" type="button" aria-label="إغلاق المشغل">✕</button>
+    </div>
+    <div class="audio-controls">
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-secondary btn-sm" id="audioPrevBtn" type="button" title="الفقرة السابقة">⏮</button>
+        <button class="btn btn-primary btn-sm" id="audioPlayPauseBtn" type="button">⏸ إيقاف</button>
+        <button class="btn btn-secondary btn-sm" id="audioNextBtn" type="button" title="الفقرة التالية">⏭</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="tag" id="audioParaCounter">1/4</span>
+        <button class="btn btn-gold btn-sm" id="audioSpeedBtn" type="button">1.0x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي (Mobile-First) -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" type="button" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="subjects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>المواد</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span>المكتبة</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="exams">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Q&A وامتحان</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>أدواتي</span>
+    </button>
+  </nav>
+
+  <!-- نافذة القارئ والمستمع -->
+  <div class="modal-backdrop" id="readerModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="readerModalTitle">قراءة واستماع</h3>
+        <button class="btn btn-secondary btn-sm" type="button" data-close="readerModal">إغلاق</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-primary btn-sm" id="readerListenBtn" type="button">🎧 استمع الآن</button>
+            <button class="btn btn-gold btn-sm" id="readerFavBtn" type="button">⭐ حفظ بالمفضلة</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="btn btn-secondary btn-sm" id="fontDecBtn" type="button">أ-</button>
+            <button class="btn btn-secondary btn-sm" id="fontIncBtn" type="button">أ+</button>
+          </div>
+        </div>
+        <div id="readerBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الآلة الحاسبة العلمية -->
+  <div class="modal-backdrop" id="calcModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">🧮 الآلة الحاسبة العلمية (ثالثة ثانوي علمي)</h3>
+        <button class="btn btn-secondary btn-sm" type="button" data-close="calcModal">إغلاق</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-display">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-result" id="calcRes">0</div>
+        </div>
+        <div class="calc-mode-row">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="tab-btn active" type="button" data-calctab="pad">الحاسبة</button>
+            <button class="tab-btn" type="button" data-calctab="constants">ثوابت فيزياء/كيمياء</button>
+            <button class="tab-btn" type="button" data-calctab="units">تحويل الوحدات</button>
+            <button class="tab-btn" type="button" data-calctab="history">السجل</button>
+          </div>
+          <button class="btn btn-gold btn-sm" id="calcAngleBtn" type="button">DEG</button>
+        </div>
+        <div id="calcSubPanel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة مواعيد الدروس والتذكيرات -->
+  <div class="modal-backdrop" id="remindersModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">⏰ مواعيد الدروس وجدول المذاكرة</h3>
+        <button class="btn btn-secondary btn-sm" type="button" data-close="remindersModal">إغلاق</button>
+      </div>
+      <div class="modal-body">
+        <form id="reminderForm" class="card" style="background:var(--bg-soft);box-shadow:none;margin-bottom:12px">
+          <div style="display:grid;gap:8px">
+            <input type="text" id="remTitle" class="input" placeholder="عنوان الموعد (مثال: حصة فيزياء — الفصل الثالث)" required>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <select id="remType" class="select">
+                <option value="حصة درس">🎓 حصة / درس خصوصي</option>
+                <option value="جلسة مذاكرة">📚 جلسة مذاكرة يومية</option>
+                <option value="مراجعة متباعدة">🔁 مراجعة متباعدة</option>
+                <option value="امتحان">📝 موعد امتحان</option>
+              </select>
+              <input type="time" id="remTime" class="input" value="17:00" required>
+            </div>
+            <input type="text" id="remDay" class="input" placeholder="اليوم / التكرار (مثال: يومياً، السبت والثلاثاء)" value="يومياً">
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-block" type="submit">➕ إضافة التذكير</button>
+              <button class="btn btn-secondary" type="button" id="enableNotifBtn">🔔 تفعيل التنبيهات</button>
+            </div>
+          </div>
+        </form>
+        <div id="remindersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/data/curriculum.js"></script>
+  <script src="./assets/js/data/library-qa.js"></script>
+  <script src="./assets/js/calculator.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

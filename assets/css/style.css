@@ -939,7 +939,14 @@ img { max-width: 100%; display: block; }
 .modal-body {
   padding: 15px 16px 26px;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+}
+
+.modal-body .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
 }
 
 /* BRIGHT, HIGH-CONTRAST SCIENTIFIC CALCULATOR */

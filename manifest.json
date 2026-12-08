@@ -39,6 +39,12 @@
       "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
+      "name": "الملخِّص الذكي",
+      "short_name": "الملخِّص",
+      "url": "./index.html#summarizer",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "نماذج الامتحانات",
       "short_name": "الامتحانات",
       "url": "./index.html#exams",

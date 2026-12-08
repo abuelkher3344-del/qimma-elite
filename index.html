@@ -77,9 +77,9 @@
           <span class="quick-ico" style="background:var(--danger-soft);color:var(--danger)">🎯</span>
           <span>دفتر الأخطاء</span>
         </button>
-        <button class="quick-tile" type="button" data-go="tools">
-          <span class="quick-ico" style="background:var(--blue-soft);color:var(--blue)">🗂️</span>
-          <span>ملاحظاتي</span>
+        <button class="quick-tile" type="button" data-go="tools" id="quickSumTile">
+          <span class="quick-ico" style="background:var(--blue-soft);color:var(--blue)">✨</span>
+          <span>الملخِّص الذكي</span>
         </button>
       </div>
 
@@ -212,6 +212,71 @@
       </div>
 
       <div class="grid-1" style="gap:12px">
+        <!-- أداة الملخِّص الذكي (أوفلاين 100% بدون API) -->
+        <section class="card" id="smartSummarizerCard" style="border-color:var(--border-strong)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <div>
+              <h3 style="margin:0;font-size:1.02rem;color:var(--primary)">✨ الملخِّص الذكي الفوري</h3>
+              <div style="font-size:.76rem;color:var(--muted)">يلخّص أي درس أو فقرة أو ملخص كتاب أوفلاين بدون API</div>
+            </div>
+            <span class="tag emerald" id="sumWordCounter">0 كلمة • 0 جمل</span>
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn btn-secondary btn-sm" id="sumSamplePhyBtn" type="button">⚡ جرّب نص فيزياء</button>
+            <button class="btn btn-secondary btn-sm" id="sumSampleBioBtn" type="button">🧬 جرّب نص أحياء</button>
+          </div>
+
+          <textarea id="sumInput" class="textarea" style="min-height:118px;margin-bottom:10px" placeholder="اكتب أو الصق هنا أي فقرة أو درس أو شرح من كتابك لتلخيصه فوراً..."></textarea>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px">
+            <div>
+              <label for="sumMode" style="display:block;font-size:.76rem;font-weight:700;margin-bottom:4px;color:var(--text-soft)">نوع التلخيص</label>
+              <select id="sumMode" class="select">
+                <option value="concise">ملخص مركّز سريع</option>
+                <option value="bullets">نقاط وقوانين رئيسية</option>
+                <option value="qa">أسئلة مراجعة سريعة</option>
+              </select>
+            </div>
+            <div>
+              <label for="sumLevel" style="display:block;font-size:.76rem;font-weight:700;margin-bottom:4px;color:var(--text-soft)">درجة الاختصار</label>
+              <select id="sumLevel" class="select">
+                <option value="short">قصير (مكثف جداً)</option>
+                <option value="medium" selected>متوسط (متوازن)</option>
+                <option value="detailed">مفصّل (شامل)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="sumRunBtn" type="button" style="flex:1">✨ لخّص الآن</button>
+            <button class="btn btn-danger" id="sumClearBtn" type="button">🗑️ تفريغ النص</button>
+          </div>
+
+          <div id="sumOutputWrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <strong style="font-size:.9rem">📄 نتيجة التلخيص الذكي</strong>
+              <span class="tag gold" id="sumOutputStats"></span>
+            </div>
+
+            <div id="sumOutputBody"></div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+              <button class="btn btn-secondary btn-sm" id="sumCopyBtn" type="button">📋 نسخ الملخص</button>
+              <button class="btn btn-gold btn-sm" id="sumListenBtn" type="button">🎧 استمع للملخص</button>
+            </div>
+
+            <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px">
+              <div style="font-size:.78rem;font-weight:700;margin-bottom:6px">💾 حفظ في ملخصات المادة والباب:</div>
+              <div style="display:grid;grid-template-columns:1fr;gap:7px">
+                <select id="sumSaveSubject" class="select"></select>
+                <input type="text" id="sumSaveTitle" class="input" placeholder="اسم الباب أو عنوان الملخص (مثال: الباب الأول — قانون أوم)">
+                <button class="btn btn-primary btn-sm btn-block" id="sumSaveBtn" type="button">💾 حفظ في ملخصات المادة</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- بطاقة مؤقت بومودورو -->
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
@@ -380,6 +445,7 @@
   <script src="./assets/js/data/curriculum.js"></script>
   <script src="./assets/js/data/library-qa.js"></script>
   <script src="./assets/js/calculator.js"></script>
+  <script src="./assets/js/summarizer.js"></script>
   <script src="./assets/js/app.js"></script>
 </body>
 </html>

@@ -786,6 +786,18 @@
     renderReminders();
     renderTodos();
     if (window.initQimmaCalculator) window.initQimmaCalculator();
+    window.qimmaToast = showToast;
+    window.qimmaStartAudio = startAudio;
+    window.qimmaSaveSubjectNote = function (subjectId, title, body) {
+      state.notes[subjectId] = state.notes[subjectId] || [];
+      state.notes[subjectId].unshift({ id: 'n' + Date.now(), title, body });
+      save(LS.notes, state.notes);
+      renderHome();
+      renderSubjectsGrid();
+      const s = window.QIMMA_SUBJECTS.find((x) => x.id === subjectId);
+      showToast(`تم حفظ الملخص في مادة: ${s ? s.name : subjectId}`);
+    };
+    if (window.initQimmaSummarizer) window.initQimmaSummarizer();
 
     // Header & Quick triggers
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -982,10 +994,11 @@
       showToast('تم تصدير نسخة احتياطية من بياناتك');
     });
 
-    // Handle URL hash shortcuts (#calculator, #reminders, #exams)
+    // Handle URL hash shortcuts (#calculator, #reminders, #exams, #summarizer)
     if (location.hash === '#calculator') openModal('calcModal');
     else if (location.hash === '#reminders') openModal('remindersModal');
     else if (location.hash === '#exams') switchView('exams');
+    else if (location.hash === '#summarizer') switchView('tools');
 
     // Register Service Worker
     if ('serviceWorker' in navigator) {

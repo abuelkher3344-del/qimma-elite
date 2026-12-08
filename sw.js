@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qimma-elite-v1.0.0';
+const CACHE_NAME = 'qimma-elite-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './assets/js/data/curriculum.js',
   './assets/js/data/library-qa.js',
   './assets/js/calculator.js',
+  './assets/js/summarizer.js',
   './assets/js/app.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'

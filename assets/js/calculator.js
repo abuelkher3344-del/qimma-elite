@@ -1,15 +1,16 @@
-/* منصة القمة — Qimma Elite | الآلة الحاسبة العلمية المتقدمة لطلاب علمي وثالثة ثانوي */
+/* منصة القمة — Qimma Elite v2.2 | الآلة الحاسبة العلمية الفائقة الوضوح بكافة مشتملاتها */
 (function () {
   const CONSTANTS = [
-    { symbol: 'c', name: 'سرعة الضوء (m/s)', value: '3e8' },
+    { symbol: 'c', name: 'سرعة الضوء في الفراغ (m/s)', value: '3e8' },
     { symbol: 'h', name: 'ثابت بلانك (J·s)', value: '6.625e-34' },
     { symbol: 'e', name: 'شحنة الإلكترون (C)', value: '1.6e-19' },
     { symbol: 'me', name: 'كتلة الإلكترون (kg)', value: '9.1e-31' },
-    { symbol: 'NA', name: 'عدد أفوجادرو', value: '6.02e23' },
+    { symbol: 'NA', name: 'عدد أفوجادرو (mol⁻¹)', value: '6.02e23' },
     { symbol: 'F', name: 'ثابت فاراداي (C/mol)', value: '96500' },
-    { symbol: 'R', name: 'ثابت الغازات العام', value: '8.314' },
-    { symbol: 'g', name: 'عجلة الجاذبية (m/s²)', value: '9.8' },
-    { symbol: 'μ₀', name: 'النفاذية المغناطيسية', value: '1.256637e-6' }
+    { symbol: 'R', name: 'ثابت الغازات العام (J/mol·K)', value: '8.314' },
+    { symbol: 'g', name: 'عجلة الجاذبية الأرضية (m/s²)', value: '9.8' },
+    { symbol: 'μ₀', name: 'النفاذية المغناطيسية للهواء', value: '1.256637e-6' },
+    { symbol: 'ε₀', name: 'السماحية الكهربية للفراغ', value: '8.854e-12' }
   ];
 
   const CONVERSIONS = [
@@ -27,6 +28,8 @@
 
   let expr = '';
   let lastAns = '0';
+  let lastNumeric = 0;
+  let showFraction = false;
   let angleMode = 'DEG';
   let activeSubTab = 'pad';
   let history = [];
@@ -44,6 +47,24 @@
     return res;
   }
 
+  function toFraction(x) {
+    if (!Number.isFinite(x) || Number.isInteger(x)) return String(x);
+    const sign = x < 0 ? '-' : '';
+    const absX = Math.abs(x);
+    let bestNum = 1, bestDen = 1, bestErr = Math.abs(absX - 1);
+    for (let den = 1; den <= 1000; den++) {
+      const num = Math.round(absX * den);
+      const err = Math.abs(absX - num / den);
+      if (err < bestErr) {
+        bestErr = err;
+        bestNum = num;
+        bestDen = den;
+        if (err < 1e-9) break;
+      }
+    }
+    return bestErr < 1e-6 ? `${sign}${bestNum}/${bestDen}` : formatNumber(x);
+  }
+
   function formatNumber(num) {
     if (!Number.isFinite(num)) return 'خطأ رياضي';
     if (Math.abs(num) === 0) return '0';
@@ -54,7 +75,7 @@
   }
 
   function evaluateExpression(raw) {
-    if (!raw.trim()) return '0';
+    if (!raw.trim()) return { str: '0', num: 0 };
     const toRad = angleMode === 'DEG' ? (x) => (x * Math.PI) / 180 : (x) => x;
     const fromRad = angleMode === 'DEG' ? (x) => (x * 180) / Math.PI : (x) => x;
 
@@ -64,6 +85,7 @@
       .replace(/−/g, '-')
       .replace(/π/g, 'Math.PI')
       .replace(/\bAns\b/g, `(${lastAns})`)
+      .replace(/(\d+(?:\.\d+)?)%/g, '($1/100)')
       .replace(/\^/g, '**')
       .replace(/(\d+(?:\.\d+)?)!/g, 'fact($1)')
       .replace(/asin\(/g, '__asin(')
@@ -93,7 +115,7 @@
       factorial,
       Math.E
     );
-    return formatNumber(val);
+    return { str: formatNumber(val), num: val };
   }
 
   function updateDisplay(resultText) {
@@ -121,6 +143,12 @@
           <button class="calc-btn fn" data-ins="atan(">tan⁻¹</button>
           <button class="calc-btn fn" data-ins="sqrt(">√</button>
           <button class="calc-btn fn" data-ins="cbrt(">∛</button>
+
+          <button class="calc-btn fn" data-ins="10^">10ˣ</button>
+          <button class="calc-btn fn" data-ins="e^">eˣ</button>
+          <button class="calc-btn fn" data-ins="abs(">|x|</button>
+          <button class="calc-btn fn" data-ins="1/(">1/x</button>
+          <button class="calc-btn fn" data-act="frac">S⇔D</button>
 
           <button class="calc-btn fn" data-ins="(">(</button>
           <button class="calc-btn fn" data-ins=")">)</button>
@@ -166,16 +194,16 @@
       `;
     } else if (activeSubTab === 'units') {
       panel.innerHTML = `
-        <div class="card" style="background:var(--bg-soft);box-shadow:none">
-          <label style="font-size:.82rem;font-weight:700;display:block;margin-bottom:6px">اختر التحويل:</label>
-          <select id="unitSelect" class="select" style="margin-bottom:8px">
+        <div class="card" style="background:#ffffff;box-shadow:none;color:#0f172a">
+          <label style="font-size:.88rem;font-weight:800;display:block;margin-bottom:6px">اختر التحويل:</label>
+          <select id="unitSelect" class="select" style="margin-bottom:8px;background:#f8fafd;color:#0f172a">
             ${CONVERSIONS.map((c) => `<option value="${c.id}">${c.label}</option>`).join('')}
           </select>
           <div style="display:flex;gap:8px;margin-bottom:10px">
-            <input id="unitInput" type="number" step="any" class="input" placeholder="أدخل القيمة الرقمية..." value="1">
+            <input id="unitInput" type="number" step="any" class="input" style="background:#f8fafd;color:#0f172a" placeholder="أدخل القيمة الرقمية..." value="1">
             <button id="unitRunBtn" class="btn btn-primary" type="button">تحويل</button>
           </div>
-          <div id="unitResult" class="law-box" style="margin:0;text-align:center;font-weight:800">النتيجة ستظهر هنا</div>
+          <div id="unitResult" class="law-box" style="margin:0;text-align:center;font-weight:900;font-size:1.05rem">النتيجة ستظهر هنا</div>
         </div>
       `;
       const runConv = () => {
@@ -197,13 +225,13 @@
         ? `<div class="grid-1" style="gap:7px">
             ${history.map((h) => `
               <button class="exam-option" style="justify-content:space-between;margin:0;direction:ltr" data-const="${h.res}">
-                <span style="color:var(--muted);font-size:.8rem">${h.expr}</span>
-                <strong style="color:var(--primary)">= ${h.res}</strong>
+                <span style="color:#475569;font-size:.9rem">${h.expr}</span>
+                <strong style="color:#059669;font-size:1.02rem">= ${h.res}</strong>
               </button>
             `).join('')}
             <button id="clearCalcHist" class="btn btn-danger btn-sm" type="button">مسح سجل العمليات</button>
           </div>`
-        : `<p style="text-align:center;color:var(--muted);font-size:.85rem">لا توجد عمليات محفوظة بعد.</p>`;
+        : `<p style="text-align:center;color:#475569;font-size:.92rem">لا توجد عمليات محفوظة بعد.</p>`;
       const clr = document.getElementById('clearCalcHist');
       if (clr) {
         clr.addEventListener('click', () => {
@@ -217,6 +245,7 @@
     panel.querySelectorAll('[data-ins]').forEach((btn) => {
       btn.addEventListener('click', () => {
         expr += btn.dataset.ins;
+        showFraction = false;
         updateDisplay();
       });
     });
@@ -236,20 +265,27 @@
         const act = btn.dataset.act;
         if (act === 'clear') {
           expr = '';
+          lastNumeric = 0;
+          showFraction = false;
           updateDisplay('0');
         } else if (act === 'back') {
           expr = expr.slice(0, -1);
           updateDisplay();
+        } else if (act === 'frac') {
+          showFraction = !showFraction;
+          updateDisplay(showFraction ? toFraction(lastNumeric) : formatNumber(lastNumeric));
         } else if (act === 'eval') {
           try {
-            const res = evaluateExpression(expr);
-            if (res !== 'خطأ رياضي') {
-              lastAns = res;
-              history.unshift({ expr, res });
+            const out = evaluateExpression(expr);
+            if (out.str !== 'خطأ رياضي') {
+              lastAns = out.str;
+              lastNumeric = out.num;
+              showFraction = false;
+              history.unshift({ expr, res: out.str });
               history = history.slice(0, 20);
               localStorage.setItem('qimma_calc_history', JSON.stringify(history));
             }
-            updateDisplay(res);
+            updateDisplay(out.str);
           } catch (_) {
             updateDisplay('صيغة غير صحيحة');
           }

@@ -1,17 +1,18 @@
-const CACHE_NAME = 'qimma-elite-v2.1.0';
+const CACHE_NAME = 'qimma-elite-v2.2.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './privacy.html',
-  './assets/css/style.css?v=210',
-  './assets/js/data/curriculum.js?v=210',
-  './assets/js/data/library-qa.js?v=210',
-  './assets/js/calculator.js?v=210',
-  './assets/js/summarizer.js?v=210',
-  './assets/js/scanner-ocr.js?v=210',
-  './assets/js/english-hub.js?v=210',
-  './assets/js/app.js?v=210',
+  './assets/css/style.css?v=220',
+  './assets/js/data/curriculum.js?v=220',
+  './assets/js/data/library-qa.js?v=220',
+  './assets/js/voice-engine.js?v=220',
+  './assets/js/calculator.js?v=220',
+  './assets/js/summarizer.js?v=220',
+  './assets/js/scanner-ocr.js?v=220',
+  './assets/js/english-hub.js?v=220',
+  './assets/js/app.js?v=220',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];

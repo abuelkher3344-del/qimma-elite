@@ -72,6 +72,10 @@
   }
 
   function speakEnglish(text) {
+    if (window.QIMMA_VOICE) {
+      window.QIMMA_VOICE.speak(text, { forceLang: 'en-us' });
+      return;
+    }
     if (!('speechSynthesis' in window)) {
       if (window.qimmaToast) window.qimmaToast('النطق الصوتي غير مدعوم في هذا المتصفح');
       return;

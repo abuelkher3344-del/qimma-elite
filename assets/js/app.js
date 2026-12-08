@@ -3,6 +3,8 @@
   const LS = {
     track: 'qimma_track',
     theme: 'qimma_theme',
+    fontScale: 'qimma_font_scale',
+    highContrast: 'qimma_high_contrast',
     favs: 'qimma_favs',
     notes: 'qimma_notes',
     mistakes: 'qimma_mistakes',
@@ -26,6 +28,8 @@
   const state = {
     trackId: load(LS.track, 'g3-sci'),
     theme: load(LS.theme, 'light'),
+    fontScale: load(LS.fontScale, 100),
+    highContrast: load(LS.highContrast, false),
     favs: load(LS.favs, []),
     notes: load(LS.notes, {}),
     mistakes: load(LS.mistakes, []),
@@ -67,9 +71,12 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
-  // ---------- Theme ----------
+  // ---------- Theme, Font Scale & Contrast ----------
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.style.fontSize = `${Math.round(16 * (state.fontScale / 100))}px`;
+    if (state.highContrast) document.documentElement.setAttribute('data-contrast', 'high');
+    else document.documentElement.removeAttribute('data-contrast');
     const ico = document.getElementById('themeIcon');
     if (ico) ico.textContent = state.theme === 'dark' ? '☀️' : '🌙';
   }
@@ -140,12 +147,15 @@
       <article class="subject-card" data-open-subject="${s.id}" role="button" tabindex="0">
         <div class="subject-top">
           <div class="subject-emoji" style="background:${s.color}22;color:${s.color}">${s.emoji}</div>
-          <div style="min-width:0">
-            <h3 class="subject-name">${s.name}</h3>
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
+              <h3 class="subject-name">${s.name}</h3>
+              ${s.nonGraded ? '<span class="tag gold" style="font-size:.66rem;padding:2px 7px">خارج المجموع</span>' : ''}
+            </div>
             <div class="subject-meta">${s.chapters.length} أبواب/وحدات ${userNotesCount ? `• ${userNotesCount} ملاحظة` : ''}</div>
           </div>
         </div>
-        <div style="font-size:.77rem;color:var(--text-soft)">${s.tagline}</div>
+        <div style="font-size:.82rem;color:var(--text-soft)">${s.tagline}</div>
         <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, 35 + s.chapters.length * 12)}%"></div></div>
       </article>
     `;
@@ -419,6 +429,26 @@
       document.querySelectorAll('.reader-para').forEach((el) => {
         el.classList.toggle('speaking', Number(el.dataset.pidx) === a.index);
       });
+    }
+
+    if (window.QIMMA_VOICE) {
+      window.QIMMA_VOICE.speak(a.paragraphs[a.index], {
+        rate: a.speed,
+        paraIndex: a.index,
+        onend: () => {
+          if (state.audio.active && !state.audio.paused) {
+            if (state.audio.index + 1 < state.audio.paragraphs.length) {
+              state.audio.index++;
+              speakCurrentParagraph();
+            } else {
+              showToast('انتهت المراجعة الصوتية بنجاح');
+              state.audio.paused = true;
+              document.getElementById('audioPlayPauseBtn').textContent = '▶ إعادة';
+            }
+          }
+        }
+      });
+      return;
     }
 
     if (!('speechSynthesis' in window)) {
@@ -854,6 +884,7 @@
         else if (act === 'summarizer') switchView('tools');
         else if (act === 'exams') switchView('exams');
         else if (act === 'mistakes') { switchView('exams'); activateExamSubTab('mistakes'); }
+        else if (act === 'settings') { if (window.QIMMA_VOICE) window.QIMMA_VOICE.updateVoiceIndicatorUI(); openModal('settingsModal'); }
       });
     });
 
@@ -863,6 +894,115 @@
       save(LS.theme, state.theme);
       applyTheme();
     });
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      if (window.QIMMA_VOICE) window.QIMMA_VOICE.updateVoiceIndicatorUI();
+      openModal('settingsModal');
+    });
+    const audioSetBtn = document.getElementById('audioOpenVoiceSettings');
+    if (audioSetBtn) {
+      audioSetBtn.addEventListener('click', () => {
+        if (window.QIMMA_VOICE) window.QIMMA_VOICE.updateVoiceIndicatorUI();
+        openModal('settingsModal');
+      });
+    }
+
+    // Wire Settings Panel controls
+    if (window.QIMMA_VOICE) {
+      const spSel = document.getElementById('speakerSelect');
+      const diSel = document.getElementById('dialectSelect');
+      const rateR = document.getElementById('voiceRateRange');
+      const volR = document.getElementById('voiceVolRange');
+      const vs = window.QIMMA_VOICE.getSettings();
+
+      if (spSel) {
+        spSel.innerHTML = window.QIMMA_VOICE.SPEAKERS.map((s) =>
+          `<option value="${s.id}" ${s.id === vs.speakerId ? 'selected' : ''}>${s.icon} ${s.name} — ${s.role}</option>`
+        ).join('');
+        spSel.addEventListener('change', () => {
+          window.QIMMA_VOICE.setSpeaker(spSel.value);
+          showToast('تم تغيير المتحدث بنجاح');
+        });
+      }
+      if (diSel) {
+        diSel.value = vs.dialect;
+        diSel.addEventListener('change', () => {
+          window.QIMMA_VOICE.setDialect(diSel.value);
+          showToast('تم تحديث لغة ولهجة الشرح');
+        });
+      }
+      if (rateR) {
+        rateR.value = vs.rate;
+        document.getElementById('voiceRateVal').textContent = `${vs.rate}x`;
+        rateR.addEventListener('input', () => {
+          window.QIMMA_VOICE.setRate(rateR.value);
+          state.audio.speed = Number(rateR.value);
+          document.getElementById('voiceRateVal').textContent = `${rateR.value}x`;
+        });
+      }
+      if (volR) {
+        volR.value = vs.volume;
+        document.getElementById('voiceVolVal').textContent = `${Math.round(vs.volume * 100)}%`;
+        volR.addEventListener('input', () => {
+          window.QIMMA_VOICE.setVolume(volR.value);
+          document.getElementById('voiceVolVal').textContent = `${Math.round(volR.value * 100)}%`;
+        });
+      }
+      const testBtn = document.getElementById('testVoiceBtn');
+      if (testBtn) testBtn.addEventListener('click', () => window.QIMMA_VOICE.testVoice());
+      window.QIMMA_VOICE.updateVoiceIndicatorUI();
+    }
+
+    document.getElementById('setLightThemeBtn').addEventListener('click', () => {
+      state.theme = 'light'; save(LS.theme, 'light'); applyTheme(); showToast('تم تفعيل الوضع النهاري المشرق');
+    });
+    document.getElementById('setDarkThemeBtn').addEventListener('click', () => {
+      state.theme = 'dark'; save(LS.theme, 'dark'); applyTheme(); showToast('تم تفعيل الوضع الليلي المريح');
+    });
+    document.querySelectorAll('[data-fscale]').forEach((b) => {
+      b.classList.toggle('btn-primary', Number(b.dataset.fscale) === state.fontScale);
+      b.classList.toggle('btn-secondary', Number(b.dataset.fscale) !== state.fontScale);
+      b.addEventListener('click', () => {
+        state.fontScale = Number(b.dataset.fscale);
+        save(LS.fontScale, state.fontScale);
+        applyTheme();
+        document.querySelectorAll('[data-fscale]').forEach((x) => {
+          x.classList.toggle('btn-primary', x === b);
+          x.classList.toggle('btn-secondary', x !== b);
+        });
+        showToast('تم تحديث حجم الخط');
+      });
+    });
+    const hcChk = document.getElementById('highContrastChk');
+    if (hcChk) {
+      hcChk.checked = !!state.highContrast;
+      hcChk.addEventListener('change', () => {
+        state.highContrast = hcChk.checked;
+        save(LS.highContrast, state.highContrast);
+        applyTheme();
+      });
+    }
+    const setTrk = document.getElementById('settingsTrackSel');
+    if (setTrk) {
+      setTrk.value = state.trackId;
+      setTrk.addEventListener('change', () => {
+        state.trackId = setTrk.value;
+        save(LS.track, state.trackId);
+        renderTracks();
+        renderHome();
+        renderSubjectsGrid();
+        showToast('تم تغيير الشعبة الافتراضية');
+      });
+    }
+    document.getElementById('settingsExportBtn').addEventListener('click', () => {
+      document.getElementById('exportBackupBtn').click();
+    });
+    document.getElementById('settingsResetBtn').addEventListener('click', () => {
+      state.theme = 'light'; state.fontScale = 100; state.highContrast = false;
+      save(LS.theme, 'light'); save(LS.fontScale, 100); save(LS.highContrast, false);
+      applyTheme();
+      showToast('تمت إعادة ضبط إعدادات العرض');
+    });
+
     document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('home'));
     document.getElementById('openCalcBtn').addEventListener('click', () => openModal('calcModal'));
     document.getElementById('quickCalcTile').addEventListener('click', () => openModal('calcModal'));

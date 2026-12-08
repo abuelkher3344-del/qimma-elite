@@ -1136,6 +1136,26 @@ img { max-width: 100%; display: block; }
 .scan-mini-btn:disabled { opacity: 0.4; cursor: default; }
 .scan-mini-btn.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.3); }
 
+/* High-Contrast Accessibility Boost */
+[data-contrast="high"] {
+  --border: #475569;
+  --text: #000000;
+  --text-soft: #0f172a;
+  --muted: #1e293b;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --border: #94a3b8;
+  --text: #ffffff;
+  --text-soft: #f8fafc;
+  --muted: #e2e8f0;
+}
+
+/* Bigger tactile calculator buttons & display for v2.2 */
+.calc-result { font-size: 2.15rem; }
+.calc-expr { font-size: 1.06rem; }
+.calc-btn { height: 52px; font-size: 1.04rem; }
+
 /* Toast */
 .toast {
   position: fixed;

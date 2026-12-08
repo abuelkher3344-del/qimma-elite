@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=210">
+  <link rel="stylesheet" href="./assets/css/style.css?v=220">
 </head>
 <body>
 
@@ -36,8 +36,12 @@
         <span>🧮</span>
         <span class="btn-label">الحاسبة</span>
       </button>
+      <button class="hdr-btn" id="openSettingsBtn" type="button" aria-label="الإعدادات الشاملة" title="الإعدادات الشاملة">
+        <span>⚙️</span>
+        <span class="btn-label">الإعدادات</span>
+      </button>
       <button class="hdr-btn" id="themeToggleBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
-        <span id="themeIcon">☀️</span>
+        <span id="themeIcon">🌙</span>
       </button>
     </div>
   </header>
@@ -54,7 +58,10 @@
           <button class="dd-item" type="button" data-dd-subject="geology">🪨 الجيولوجيا وعلوم البيئة</button>
           <button class="dd-item" type="button" data-dd-subject="math">📐 الرياضيات البحتة والتطبيقية</button>
           <button class="dd-item" type="button" data-dd-subject="arabic">📖 اللغة العربية (النحو والبلاغة)</button>
-          <button class="dd-item" type="button" data-dd-subject="english">🌍 اللغة الإنجليزية واللغة الثانية</button>
+          <button class="dd-item" type="button" data-dd-subject="english">🇬🇧 اللغة الأجنبية الأولى (الإنجليزية)</button>
+          <button class="dd-item" type="button" data-dd-subject="religion">🕌 التربية الدينية (خارج المجموع)</button>
+          <button class="dd-item" type="button" data-dd-subject="second-lang">🗣️ اللغة الأجنبية الثانية (خارج المجموع)</button>
+          <button class="dd-item" type="button" data-dd-subject="civics">🏛️ التربية الوطنية (خارج المجموع)</button>
         </div>
       </div>
 
@@ -87,6 +94,7 @@
           <button class="dd-item" type="button" data-dd-action="reminders">⏰ مواعيد الدروس والتذكيرات</button>
           <button class="dd-item" type="button" data-dd-action="exams">📝 نماذج الامتحانات وبنك Q&amp;A</button>
           <button class="dd-item" type="button" data-dd-action="mistakes">🎯 دفتر الأخطاء الذكي</button>
+          <button class="dd-item" type="button" data-dd-action="settings">⚙️ الإعدادات والمتحدثون الـ 6</button>
         </div>
       </div>
     </div>
@@ -430,7 +438,11 @@
   <div class="audio-bar" id="audioBar" role="region" aria-label="مشغل الصوت">
     <div class="audio-bar-top">
       <div class="audio-title" id="audioBarTitle">🎧 جاري الاستماع...</div>
-      <button class="btn btn-secondary btn-sm" id="audioCloseBtn" type="button" aria-label="إغلاق المشغل">✕</button>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+        <span class="tag emerald" id="audioBarVoiceBadge" style="font-size:.7rem">👨‍🏫 أ. أحمد</span>
+        <button class="btn btn-secondary btn-sm" id="audioOpenVoiceSettings" type="button" title="تغيير المتحدث واللهجة">⚙️</button>
+        <button class="btn btn-secondary btn-sm" id="audioCloseBtn" type="button" aria-label="إغلاق المشغل">✕</button>
+      </div>
     </div>
     <div class="audio-controls">
       <div style="display:flex;gap:5px">
@@ -550,14 +562,90 @@
     </div>
   </div>
 
+  <!-- نافذة الإعدادات المتكاملة والشاملة -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ إعدادات منصة القمة الشاملة</h3>
+        <button class="btn btn-secondary btn-sm" type="button" data-close="settingsModal">إغلاق</button>
+      </div>
+      <div class="modal-body" style="display:grid;gap:12px">
+        <!-- 1. المظهر والخط والتباين -->
+        <div class="card" style="box-shadow:none;background:var(--surface-2)">
+          <h4 style="margin:0 0 10px;font-size:.96rem;color:var(--primary-dark)">🎨 المظهر وحجم الخط ووضوح القراءة</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <button class="btn btn-secondary" id="setLightThemeBtn" type="button">☀️ الوضع النهاري المشرق</button>
+            <button class="btn btn-secondary" id="setDarkThemeBtn" type="button">🌙 الوضع الليلي المريح</button>
+          </div>
+          <label style="display:block;font-size:.82rem;font-weight:800;margin-bottom:6px">حجم الخط العام في المنصة:</label>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px" id="fontScaleBtns">
+            <button class="btn btn-secondary btn-sm" type="button" data-fscale="92">صغير</button>
+            <button class="btn btn-primary btn-sm" type="button" data-fscale="100">عادي</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-fscale="112">كبير</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-fscale="122">كبير جداً</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;cursor:pointer">
+            <input type="checkbox" id="highContrastChk">
+            <span>تفعيل وضع التباين الفائق للنصوص والأيقونات</span>
+          </label>
+        </div>
+
+        <!-- 2. إعدادات الصوت والمتحدثين الـ 6 واللهجة -->
+        <div class="card" style="box-shadow:none;background:var(--surface-2)">
+          <h4 style="margin:0 0 10px;font-size:.96rem;color:var(--primary-dark)">🎙️ المتحدثون الـ 6 واللهجة والصوت</h4>
+          <label for="speakerSelect" style="display:block;font-size:.82rem;font-weight:800;margin-bottom:5px">اختر المعلم / المتحدث (2 معلمات + 4 معلمين):</label>
+          <select id="speakerSelect" class="select" style="margin-bottom:10px"></select>
+
+          <label for="dialectSelect" style="display:block;font-size:.82rem;font-weight:800;margin-bottom:5px">اللغة / اللهجة المفضلة للشرح:</label>
+          <select id="dialectSelect" class="select" style="margin-bottom:10px">
+            <option value="ar-eg">🇪🇬 لهجة مصرية مبسطة وودودة بأسلوب مدرس</option>
+            <option value="ar-sa">📖 العربية الواضحة (أسلوب مدرس يشرح للطلاب)</option>
+            <option value="en-us">🇬🇧 اللغة الإنجليزية (لدروس واستماع الإنجليزي)</option>
+          </select>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+            <div>
+              <label for="voiceRateRange" style="display:block;font-size:.8rem;font-weight:800;margin-bottom:4px">السرعة: <span id="voiceRateVal">1.0x</span></label>
+              <input type="range" id="voiceRateRange" min="0.75" max="1.6" step="0.05" value="1.0" style="width:100%">
+            </div>
+            <div>
+              <label for="voiceVolRange" style="display:block;font-size:.8rem;font-weight:800;margin-bottom:4px">مستوى الصوت: <span id="voiceVolVal">100%</span></label>
+              <input type="range" id="voiceVolRange" min="0.2" max="1.0" step="0.1" value="1.0" style="width:100%">
+            </div>
+          </div>
+
+          <div class="law-box" id="activeVoiceIndicator" style="margin:0 0 10px;font-size:.8rem">جاري فحص أصوات النظام...</div>
+          <button class="btn btn-primary btn-block" id="testVoiceBtn" type="button">🔊 تجربة صوت المتحدث المختار الآن</button>
+        </div>
+
+        <!-- 3. الشعبة وإدارة البيانات -->
+        <div class="card" style="box-shadow:none;background:var(--surface-2)">
+          <h4 style="margin:0 0 10px;font-size:.96rem;color:var(--primary-dark)">🎓 الشعبة وإدارة البيانات المحلية</h4>
+          <label for="settingsTrackSel" style="display:block;font-size:.82rem;font-weight:800;margin-bottom:5px">الشعبة / المسار الافتراضي:</label>
+          <select id="settingsTrackSel" class="select" style="margin-bottom:10px">
+            <option value="g3-sci">ثالثة ثانوي — علمي علوم (النظام المصري)</option>
+            <option value="g3-math">ثالثة ثانوي — علمي رياضة (النظام المصري)</option>
+            <option value="g1-g2">أولى وتانية ثانوي (تأسيس)</option>
+            <option value="summit-colleges">كليات القمة (طب، هندسة، صيدلة، حاسبات)</option>
+          </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn btn-secondary btn-sm" id="settingsExportBtn" type="button">💾 تصدير بياناتي</button>
+            <button class="btn btn-danger btn-sm" id="settingsResetBtn" type="button">↺ ضبط الإعدادات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/js/data/curriculum.js?v=210"></script>
-  <script src="./assets/js/data/library-qa.js?v=210"></script>
-  <script src="./assets/js/calculator.js?v=210"></script>
-  <script src="./assets/js/summarizer.js?v=210"></script>
-  <script src="./assets/js/scanner-ocr.js?v=210"></script>
-  <script src="./assets/js/english-hub.js?v=210"></script>
-  <script src="./assets/js/app.js?v=210"></script>
+  <script src="./assets/js/data/curriculum.js?v=220"></script>
+  <script src="./assets/js/data/library-qa.js?v=220"></script>
+  <script src="./assets/js/voice-engine.js?v=220"></script>
+  <script src="./assets/js/calculator.js?v=220"></script>
+  <script src="./assets/js/summarizer.js?v=220"></script>
+  <script src="./assets/js/scanner-ocr.js?v=220"></script>
+  <script src="./assets/js/english-hub.js?v=220"></script>
+  <script src="./assets/js/app.js?v=220"></script>
 </body>
 </html>

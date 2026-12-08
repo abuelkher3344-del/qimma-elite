@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=200">
+  <link rel="stylesheet" href="./assets/css/style.css?v=210">
 </head>
 <body>
 
@@ -83,7 +83,7 @@
         <button class="dd-trigger" type="button" aria-expanded="false"><span>🛠️ أدوات الطالب</span><span class="dd-arrow">▾</span></button>
         <div class="dd-menu">
           <button class="dd-item" type="button" data-dd-action="calc">🧮 الآلة الحاسبة العلمية</button>
-          <button class="dd-item" type="button" data-dd-action="summarizer">✨ الملخِّص الذكي (أوفلاين)</button>
+          <button class="dd-item" type="button" data-dd-action="summarizer">✨ الملخِّص الذكي والماسح بالكاميرا</button>
           <button class="dd-item" type="button" data-dd-action="reminders">⏰ مواعيد الدروس والتذكيرات</button>
           <button class="dd-item" type="button" data-dd-action="exams">📝 نماذج الامتحانات وبنك Q&amp;A</button>
           <button class="dd-item" type="button" data-dd-action="mistakes">🎯 دفتر الأخطاء الذكي</button>
@@ -280,14 +280,55 @@
       </div>
 
       <div class="grid-1" style="gap:12px">
-        <!-- أداة الملخِّص الذكي (أوفلاين 100% بدون API) -->
+        <!-- أداة الملخِّص الذكي + الماسح الضوئي بالكاميرا (Multi-Page OCR) -->
         <section class="card" id="smartSummarizerCard" style="border-color:var(--border-strong)">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <div>
-              <h3 style="margin:0;font-size:1.02rem;color:var(--primary)">✨ الملخِّص الذكي الفوري</h3>
-              <div style="font-size:.76rem;color:var(--muted)">يلخّص أي درس أو فقرة أو ملخص كتاب أوفلاين بدون API</div>
+              <h3 style="margin:0;font-size:1.08rem;color:var(--primary-dark)">📷 الماسح الضوئي والملخِّص الذكي بالكاميرا</h3>
+              <div style="font-size:.82rem;color:var(--muted)">صوّر صفحات كتابك أو الصق النص لتحصل فوراً على ملخص شامل ودروس مستفادة وأسئلة مراجعة</div>
             </div>
             <span class="tag emerald" id="sumWordCounter">0 كلمة • 0 جمل</span>
+          </div>
+
+          <!-- لوحة التصوير المتعدد ورفع صور الصفحات (OCR عربي + إنجليزي) -->
+          <div class="scanner-box" id="cameraScannerBox">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px">
+              <strong style="font-size:.9rem;color:var(--text)">📸 مسح صفحات الكتب والملازم (عدد غير محدود من الصفحات)</strong>
+              <span class="tag blue" id="scanPageCount">0 صفحة</span>
+            </div>
+
+            <div class="scanner-actions-grid">
+              <button class="btn btn-primary" id="scanCameraBtn" type="button">📷 تصوير صفحات كتاب بالكاميرا</button>
+              <button class="btn btn-blue" id="scanGalleryBtn" type="button">🖼️ اختيار صور صفحات من الجهاز</button>
+            </div>
+
+            <input type="file" id="scanCameraInput" accept="image/*" capture="environment" style="display:none">
+            <input type="file" id="scanGalleryInput" accept="image/*" multiple style="display:none">
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label for="scanLangSel" style="font-size:.8rem;font-weight:800;color:var(--text-soft)">لغة القراءة الضوئية (OCR):</label>
+              <select id="scanLangSel" class="select" style="width:auto;min-width:190px;padding:7px 10px;font-size:.84rem">
+                <option value="ara+eng" selected>العربية + الإنجليزية (ara+eng)</option>
+                <option value="ara">العربية فقط (ara)</option>
+                <option value="eng">الإنجليزية فقط (eng)</option>
+              </select>
+            </div>
+
+            <!-- شريط معاينة الصفحات المرقمة وإعادة الترتيب -->
+            <div id="scanQueueWrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <span style="font-size:.82rem;font-weight:800">📑 الصفحات الملتقطة (يمكنك إعادة الترتيب أو إضافة المزيد):</span>
+                <button class="btn btn-danger btn-sm" id="scanClearPagesBtn" type="button">🗑️ مسح الصفحات</button>
+              </div>
+              <div class="scan-thumb-grid" id="scanThumbGrid"></div>
+              <button class="btn btn-primary btn-block" id="scanRunOcrBtn" type="button">🔍 استخراج النص وتلخيص الصفحات</button>
+            </div>
+
+            <!-- شريط التقدم أثناء قراءة الصفحات -->
+            <div id="scanProgressBox" style="display:none;margin-top:10px;background:var(--surface);border:1.5px solid var(--primary);border-radius:12px;padding:10px">
+              <div id="scanProgressText" style="font-size:.84rem;font-weight:800;margin-bottom:6px;color:var(--primary-dark)">جاري تجهيز محرك القراءة...</div>
+              <div class="progress-track"><div class="progress-fill" id="scanProgressBar" style="width:10%"></div></div>
+            </div>
           </div>
 
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
@@ -295,13 +336,14 @@
             <button class="btn btn-secondary btn-sm" id="sumSampleBioBtn" type="button">🧬 جرّب نص أحياء</button>
           </div>
 
-          <textarea id="sumInput" class="textarea" style="min-height:118px;margin-bottom:10px" placeholder="اكتب أو الصق هنا أي فقرة أو درس أو شرح من كتابك لتلخيصه فوراً..."></textarea>
+          <textarea id="sumInput" class="textarea" style="min-height:118px;margin-bottom:10px" placeholder="سيظهر النص المستخرج من صور الصفحات هنا تلقائياً (ويمكنك تعديله أو لصق أي فقرة مباشرة)..."></textarea>
 
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px">
             <div>
               <label for="sumMode" style="display:block;font-size:.76rem;font-weight:700;margin-bottom:4px;color:var(--text-soft)">نوع التلخيص</label>
               <select id="sumMode" class="select">
-                <option value="concise">ملخص مركّز سريع</option>
+                <option value="comprehensive">تحليل شامل (ملخص + مفاهيم + دروس + Q&amp;A)</option>
+                <option value="concise" selected>ملخص مركّز سريع</option>
                 <option value="bullets">نقاط وقوانين رئيسية</option>
                 <option value="qa">أسئلة مراجعة سريعة</option>
               </select>
@@ -510,11 +552,12 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/js/data/curriculum.js?v=200"></script>
-  <script src="./assets/js/data/library-qa.js?v=200"></script>
-  <script src="./assets/js/calculator.js?v=200"></script>
-  <script src="./assets/js/summarizer.js?v=200"></script>
-  <script src="./assets/js/english-hub.js?v=200"></script>
-  <script src="./assets/js/app.js?v=200"></script>
+  <script src="./assets/js/data/curriculum.js?v=210"></script>
+  <script src="./assets/js/data/library-qa.js?v=210"></script>
+  <script src="./assets/js/calculator.js?v=210"></script>
+  <script src="./assets/js/summarizer.js?v=210"></script>
+  <script src="./assets/js/scanner-ocr.js?v=210"></script>
+  <script src="./assets/js/english-hub.js?v=210"></script>
+  <script src="./assets/js/app.js?v=210"></script>
 </body>
 </html>

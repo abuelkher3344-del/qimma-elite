@@ -1042,6 +1042,93 @@ img { max-width: 100%; display: block; }
   border-color: #cbd5e1;
 }
 
+/* Multi-Page Camera OCR Scanner */
+.scanner-box {
+  background: linear-gradient(135deg, var(--blue-soft), var(--primary-soft));
+  border: 1.5px dashed var(--primary);
+  border-radius: 15px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.scanner-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 540px) {
+  .scanner-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.scan-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+@media (min-width: 640px) {
+  .scan-thumb-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.scan-thumb-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.scan-pg-num {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.scan-thumb-img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.scan-thumb-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.scan-mini-btn {
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.scan-mini-btn:disabled { opacity: 0.4; cursor: default; }
+.scan-mini-btn.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.3); }
+
 /* Toast */
 .toast {
   position: fixed;

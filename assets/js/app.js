@@ -798,6 +798,7 @@
       showToast(`تم حفظ الملخص في مادة: ${s ? s.name : subjectId}`);
     };
     if (window.initQimmaSummarizer) window.initQimmaSummarizer();
+    if (window.initQimmaScanner) window.initQimmaScanner();
     if (window.initQimmaEnglishHub) window.initQimmaEnglishHub();
 
     // Rich Organized Dropdown Menus
@@ -1055,7 +1056,7 @@
     if (location.hash === '#calculator') openModal('calcModal');
     else if (location.hash === '#reminders') openModal('remindersModal');
     else if (location.hash === '#exams') switchView('exams');
-    else if (location.hash === '#summarizer') switchView('tools');
+    else if (location.hash === '#summarizer' || location.hash === '#scanner') switchView('tools');
     else if (location.hash === '#english') switchView('english');
 
     // Register Service Worker

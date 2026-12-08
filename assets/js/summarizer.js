@@ -162,7 +162,83 @@
     const origWords = raw.split(/\s+/).filter(Boolean).length;
     const formulas = extractFormulas(raw);
 
-    if (mode === 'concise') {
+    if (mode === 'comprehensive') {
+      const topComprehensive = scored
+        .slice()
+        .sort((a, b) => b.score - a.score)
+        .slice(0, Math.min(sentences.length, Math.max(k + 2, 4)))
+        .sort((a, b) => a.idx - b.idx);
+      const overview = selected.map((x) => x.text).join(' ');
+      const takeaways = topComprehensive.map((x) => x.text);
+      const lessons = topComprehensive
+        .filter((x, idx) => idx < 4)
+        .map((x) => x.text);
+      const qaPairs = buildQuickQuestions(selected.slice(0, Math.min(selected.length, 4)));
+
+      lastSummaryParagraphs = [
+        'الملخص الشامل: ' + overview,
+        ...lessons.map((l, i) => `الدرس المستفاد ${i + 1}: ${l}`),
+        ...qaPairs.map((p, i) => `سؤال مراجعة ${i + 1}: ${p.q} الإجابة: ${p.a}`)
+      ];
+
+      lastPlainSummary = [
+        '=== الملخص الشامل ===',
+        overview,
+        '',
+        '=== الجمل المفيدة والمفاهيم الأساسية ===',
+        ...takeaways.map((t, i) => `${i + 1}. ${t}`),
+        ...(formulas.length ? ['', '=== القوانين والعلاقات ===', ...formulas.map((f) => `• ${f}`)] : []),
+        '',
+        '=== الدروس المستفادة والنتائج الرئيسية ===',
+        ...lessons.map((l) => `★ ${l}`),
+        '',
+        '=== أسئلة مراجعة سريعة (سؤال وجواب) ===',
+        ...qaPairs.map((p, i) => `س${i + 1}: ${p.q}\nج: ${p.a}`)
+      ].join('\n');
+
+      const sumWords = overview.split(/\s+/).filter(Boolean).length;
+      statsEl.textContent = `تحليل شامل • ${takeaways.length} مفاهيم • ${qaPairs.length} أسئلة`;
+
+      outBody.innerHTML = `
+        <div style="margin-bottom:12px">
+          <h4 style="margin:0 0 6px;font-size:.92rem;color:var(--primary-dark)">📘 الملخص الشامل</h4>
+          <div class="law-box" style="margin:0;line-height:1.8">${escapeHtml(overview)}</div>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <h4 style="margin:0 0 6px;font-size:.92rem;color:var(--blue)">💡 الجمل المفيدة والمفاهيم الأساسية والقوانين</h4>
+          <ul style="margin:0 0 8px;padding-right:18px;font-size:.88rem;line-height:1.75">
+            ${takeaways.map((t) => `<li style="margin-bottom:5px">${escapeHtml(t)}</li>`).join('')}
+          </ul>
+          ${formulas.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${formulas.map((f) => `<span class="formula-ltr">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
+        </div>
+
+        <div style="margin-bottom:12px">
+          <h4 style="margin:0 0 6px;font-size:.92rem;color:var(--gold)">🎯 الدروس المستفادة والنتائج الرئيسية</h4>
+          ${lessons.map((l) => `<div class="trick-box" style="margin-bottom:7px;font-size:.88rem">★ ${escapeHtml(l)}</div>`).join('')}
+        </div>
+
+        <div>
+          <h4 style="margin:0 0 6px;font-size:.92rem;color:var(--purple)">❓ أسئلة مراجعة سريعة (سؤال وجواب)</h4>
+          ${qaPairs.map((p, i) => `
+            <div class="qa-card" style="margin-bottom:8px;padding:10px 12px">
+              <div style="font-weight:800;font-size:.88rem;margin-bottom:6px">س${i + 1}: ${escapeHtml(p.q)}</div>
+              <button class="btn btn-secondary btn-sm" type="button" data-sum-qa="comp-${i}">👁️ عرض الإجابة</button>
+              <div class="qa-ans" id="sum-qa-comp-${i}" style="display:none;font-size:.86rem">${escapeHtml(p.a)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      outBody.querySelectorAll('[data-sum-qa]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const box = document.getElementById('sum-qa-' + b.dataset.sumQa);
+          const open = box.style.display === 'none';
+          box.style.display = open ? 'block' : 'none';
+          b.textContent = open ? '🙈 إخفاء الإجابة' : '👁️ عرض الإجابة';
+        });
+      });
+    } else if (mode === 'concise') {
       const merged = selected.map((x) => x.text).join(' ');
       lastPlainSummary = merged;
       lastSummaryParagraphs = selected.map((x) => x.text);
@@ -212,6 +288,7 @@
     outWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  window.qimmaRunSummarize = runSummarize;
   window.initQimmaSummarizer = function () {
     const inputEl = document.getElementById('sumInput');
     const counterEl = document.getElementById('sumWordCounter');
